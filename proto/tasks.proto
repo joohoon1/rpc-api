@@ -1,0 +1,52 @@
+syntax = "proto3";
+
+package tasks;
+
+// ──────────────────────────────────────────────
+// Message definitions
+// ──────────────────────────────────────────────
+
+message Task {
+  string id      = 1;
+  string title   = 2;
+  string status  = 3;  // "pending" | "done"
+  string created_at = 4;
+}
+
+message CreateTaskRequest {
+  string title = 1;
+}
+
+message GetTaskRequest {
+  string id = 1;
+}
+
+message UpdateTaskRequest {
+  string id     = 1;
+  string status = 2;
+}
+
+message DeleteTaskRequest {
+  string id = 1;
+}
+
+message DeleteTaskResponse {
+  bool success = 1;
+}
+
+message ListTasksRequest {}   // empty — stream all tasks back
+
+// ──────────────────────────────────────────────
+// Service definition
+// ──────────────────────────────────────────────
+
+service TaskService {
+  // Unary RPCs ─ single request / single response
+  rpc CreateTask (CreateTaskRequest) returns (Task);
+  rpc GetTask    (GetTaskRequest)    returns (Task);
+  rpc UpdateTask (UpdateTaskRequest) returns (Task);
+  rpc DeleteTask (DeleteTaskRequest) returns (DeleteTaskResponse);
+
+  // Server-streaming RPC ─ single request / stream of responses
+  rpc ListTasks (ListTasksRequest) returns (stream Task);
+}
